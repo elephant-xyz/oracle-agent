@@ -1,6 +1,6 @@
 ---
 name: use-oracle
-description: "Operating guide for the Oracle public-data ingestion agent: install and drive the elephant-xyz/skills (onboard-county + stage skills) against the oracle-node pipeline to discover, ingest, validate, and refresh county property/permit plus Sunbiz/BBB data into the Neon query DB. Covers the oracle-node checkout layout, sibling repos, AWS_PROFILE/AWS_REGION setup, the stage-skill map, and the milestone scope boundary (Lee County, four sources, query DB; IPFS/indexing/MCP/NEO out). Triggers on: oracle, onboard county, ingest county data, refresh Lee County, appraisal/permit/Sunbiz/BBB ingestion, oracle-node, county-discovery, HOA name/fee/frequency scrape, HOA adjudication, Prism vs NetSuite HOA accuracy."
+description: "Operating guide for the Oracle public-data ingestion agent: install and drive the elephant-xyz/skills (onboard-county + stage skills) against the oracle-node pipeline to discover, ingest, validate, and refresh county property/permit plus Sunbiz/BBB data into the Neon query DB. Covers the oracle-node checkout layout, sibling repos, AWS_PROFILE/AWS_REGION setup, the stage-skill map, and the milestone scope boundary (Lee County, four sources, query DB; IPFS/indexing/MCP/NEO out). Triggers on: oracle, onboard county, ingest county data, refresh Lee County, appraisal/permit/Sunbiz/BBB ingestion, oracle-node, county-discovery, mining node, elephant-miner, start mining, HOA name/fee/frequency scrape, HOA adjudication, Prism vs NetSuite HOA accuracy."
 ---
 
 # Use Oracle
@@ -70,6 +70,20 @@ npx skills add elephant-xyz/skills --all -y
 
 - **Single stage:** invoke a stage skill directly, e.g. `Run county-discovery for Lee County, FL`
   or `Use monitoring-county-ingestion to report Lee County status`.
+
+## Start a mining node
+
+Once a county is onboarded and `validate-county-transform` passes, hand it to an Elephant mining node
+([`elephant-xyz/mining-node`](https://github.com/elephant-xyz/mining-node)) so it stays current. Follow
+[`reference/mining-node.md`](./reference/mining-node.md):
+
+1. Run `elephant-miner status` on the miner; install from a reviewed checkout if it is missing.
+2. Write `counties/<entry>.yaml` with a `prepare:` block: `prepare.source` is the cli-configurations
+   script host, `prepare.list` is the seed CSV (County, Tax, Sales History); permits use `recent`/`backfill`.
+3. Run `elephant-miner start <entry>` and confirm `RUNNING` heartbeats and rising prepare counts.
+
+Keep `publish.dryRun: true` until the operator approves live IPFS/Atlas publishing. Never run one
+county on two nodes, and never bypass a portal challenge.
 
 ## Read the query DB
 
