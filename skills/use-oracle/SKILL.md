@@ -129,7 +129,7 @@ Run HOA web enrichment as an enrichment track; it never establishes official ide
   paid-HOA MAE/RMSE.
 
 The deterministic `hoa-web-*` rules live in [`runtime/src/enrichment/`](./runtime/src/enrichment/);
-run `npm install && npm test` in `runtime/` to replay the fixtures. The pilot sample and its
+run `npm ci && npm test` in `runtime/` to replay the fixtures. The pilot sample and its
 cached pages for the free offline replay are in the HOA story's `hoa-serper-run-with-replay.zip`;
 keep them, and every cohort and run folder, outside Git.
 

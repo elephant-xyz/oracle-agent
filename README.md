@@ -278,7 +278,7 @@ portal challenges or logins.
 
 1. Edit `agents/oracle.md` or files in `skills/use-oracle/`. Never edit generated files.
 2. Run `python3 scripts/build-agents.py`.
-3. Run the HOA tests: `cd skills/use-oracle/runtime && npx vitest run`.
+3. Run the HOA tests: `cd skills/use-oracle/runtime && npm ci && npm test`.
 4. Bump `version` in `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 5. Open a PR. CI checks generated files, manifests, skill discovery and tests.
 
