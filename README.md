@@ -5,7 +5,8 @@ public property and business datasets — county appraisal/property records, cou
 Sunbiz corporations, and BBB contractor reputation — into the Elephant query DB. It does not
 reimplement ingestion: it drives the [`elephant-xyz/skills`](https://github.com/elephant-xyz/skills)
 (`onboard-county` and its stage skills) against [`oracle-node`](https://github.com/elephant-xyz/oracle-node).
-It also runs HOA name / fee / frequency web enrichment and adjudication.
+After onboarding it starts an Elephant [mining node](https://github.com/elephant-xyz/mining-node)
+so the county stays current. It also runs HOA name / fee / frequency web enrichment and adjudication.
 
 ## What's inside
 
@@ -49,6 +50,8 @@ Then reload Cursor.
 > Onboard Lee County, FL with Oracle. Start with a ~25-parcel pilot.
 
 > Use Oracle to run county-discovery for Collier County, FL.
+
+> Start Lee County on the mining node with Oracle (dry-run publishing).
 
 See [`skills/use-oracle/SKILL.md`](skills/use-oracle/SKILL.md) for prerequisites (oracle-node
 checkout and sibling repos, `AWS_PROFILE` / `AWS_REGION`, Node 22+, US egress for county portals).
