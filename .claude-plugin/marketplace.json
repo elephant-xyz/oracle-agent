@@ -1,0 +1,14 @@
+{
+  "name": "elephant-oracle",
+  "owner": {
+    "name": "Elephant"
+  },
+  "plugins": [
+    {
+      "name": "oracle-agent",
+      "source": "./",
+      "description": "Oracle public-data ingestion agent and the use-oracle skill."
+    }
+  ],
+  "description": "Elephant's Oracle public-data ingestion agent and use-oracle skill."
+}

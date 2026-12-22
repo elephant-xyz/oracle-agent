@@ -1,0 +1,9 @@
+{
+  "name": "use-oracle-hoa-runtime",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic HOA web-evidence rules (address, legal, fees, names, scoring, run limiter) used by Oracle's HOA capture and adjudication.",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "vitest run" },
+  "devDependencies": { "vitest": "^4.0.14" }
+}

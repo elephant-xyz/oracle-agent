@@ -1,0 +1,9 @@
+{
+  "name": "oracle-agent",
+  "description": "Oracle: Elephant's public-data ingestion agent. Drives elephant-xyz/skills against oracle-node to ingest county property, permit, Sunbiz and BBB data into the Elephant query DB, plus HOA name/fee/frequency web enrichment.",
+  "version": "0.3.0",
+  "author": { "name": "Elephant" },
+  "homepage": "https://github.com/elephant-xyz/oracle-agent",
+  "repository": "https://github.com/elephant-xyz/oracle-agent",
+  "keywords": ["elephant", "oracle", "county", "property-data", "ingestion", "skills"]
+}
