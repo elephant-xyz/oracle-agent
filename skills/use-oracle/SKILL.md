@@ -11,6 +11,10 @@ skills) against the `oracle-node` pipeline, and reads results from the Neon quer
 is the operating contract: where the work happens, how to install the skills, the stage map, and
 the milestone scope boundary.
 
+If your tool has no `oracle` subagent (Amp, Gemini CLI, Windsurf, Cline, and others), act as Oracle by
+following [`reference/oracle-workflow.md`](./reference/oracle-workflow.md): the same steps, rules and
+report as the subagent.
+
 ## What Oracle drives
 
 `elephant-xyz/skills` implements the pipeline: appraisal scrape → lexicon transform → permit
