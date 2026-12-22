@@ -7,10 +7,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: "22" }
       - name: Agent files match agents/oracle.md
         run: python3 scripts/build-agents.py check
@@ -22,4 +22,4 @@ jobs:
         run: npx -y skills add . --list
       - name: HOA runtime tests
         working-directory: skills/use-oracle/runtime
-        run: npx -y vitest@4 run
+        run: npm ci --no-audit --no-fund && npm test
