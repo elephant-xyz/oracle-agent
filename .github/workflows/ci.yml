@@ -1,0 +1,25 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Agent files match agents/oracle.md
+        run: python3 scripts/build-agents.py check
+      - name: Manifests parse
+        run: |
+          python3 -c "import json;[json.load(open(p)) for p in ['.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json']]"
+          python3 -c "import tomllib;tomllib.load(open('platforms/codex/oracle.toml','rb'))"
+      - name: Skill is discoverable
+        run: npx -y skills add . --list
+      - name: HOA runtime tests
+        working-directory: skills/use-oracle/runtime
+        run: npx -y vitest@4 run
